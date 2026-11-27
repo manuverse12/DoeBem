@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Doações Recebidas</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-brand" onclick="window.location.href='{{ url_for('menu_page') }}'">
+            <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            <span class="brand-text">Doe<span class="brand-text-accent">Bem</span></span>
+        </div>
+        <nav class="topbar-nav">
+            <a href="{{ url_for('menu_page') }}">Menu</a>
+            <span class="topbar-user">Olá, {{ nome }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <div class="page-title">
+            <h1>📦 Doações <span>Recebidas</span></h1>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="buscaDoacao" placeholder="Buscar por doador ou observação...">
+            </div>
+            <button class="btn-primary" style="width:auto" onclick="abrirNovaDoacao()">+ Registrar Doação</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Doador</th>
+                    <th>Data</th>
+                    <th>Itens</th>
+                    <th>Observação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaDoacoes">
+                <tr><td colspan="6" class="empty-state">Carregando...</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Modal Doação -->
+        <div class="modal-overlay" id="modalDoacao">
+            <div class="modal-box wide">
+                <div class="modal-header">
+                    <h2>Registrar Doação Recebida</h2>
+                    <button class="modal-close" onclick="closeModal('modalDoacao')">✕</button>
+                </div>
+                <form id="formDoacao">
+                    <div class="modal-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Doador</label>
+                                <select id="doacaoDoador" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Data da doação</label>
+                                <input type="date" id="doacaoData" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Observação geral</label>
+                            <input type="text" id="doacaoObservacao" placeholder="Ex: Campanha de inverno">
+                        </div>
+
+                        <hr style="border:none;border-top:1px solid var(--borda); margin:18px 0;">
+                        <label style="font-weight:700; color:var(--azul-escuro); font-size:13px;">Itens da doação (triagem automática por estado)</label>
+                        <div id="listaItensDoacao" style="margin-top:10px;"></div>
+                        <button type="button" class="btn-add-line" onclick="adicionarLinhaItem()">+ Adicionar item</button>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal('modalDoacao')">Cancelar</button>
+                        <button type="submit" class="btn-primary" style="width:auto">Registrar Doação</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Detalhes -->
+        <div class="modal-overlay" id="modalDetalhesDoacao">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2>Detalhes da Doação</h2>
+                    <button class="modal-close" onclick="closeModal('modalDetalhesDoacao')">✕</button>
+                </div>
+                <div class="modal-body" id="detalhesDoacaoBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modalDetalhesDoacao')">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>DoeBem — Sistema de Gestão de Doações © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+      const TIPOS_DOACAO = {{ tipos|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='doacoes.js') }}"></script>
+</body>
+</html>

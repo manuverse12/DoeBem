@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Menu</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-brand" onclick="window.location.href='{{ url_for('menu_page') }}'">
+            <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            <span class="brand-text">Doe<span class="brand-text-accent">Bem</span></span>
+        </div>
+        <nav class="topbar-nav">
+            <a href="{{ url_for('menu_page') }}">Menu</a>
+            <span class="topbar-user">Olá, {{ nome }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content">
+
+        <section class="menu-hero">
+            <div class="hero-text">
+                <span class="hero-tag">❤️ Doe bem, transforme vidas</span>
+                <h1>Olá, <span>{{ nome }}</span>!<br>Pronto para ajudar hoje?</h1>
+                <p>Acompanhe doações, estoque e entregas em um só lugar.</p>
+
+                <div class="hero-stats">
+                    <div class="stat-chip"><strong id="heroDoadores">-</strong><span>Doadores</span></div>
+                    <div class="stat-chip"><strong id="heroItens">-</strong><span>Itens em estoque</span></div>
+                    <div class="stat-chip"><strong id="heroDoacoesMes">-</strong><span>Doações no mês</span></div>
+                    <div class="stat-chip"><strong id="heroBeneficiarios">-</strong><span>Beneficiários</span></div>
+                </div>
+            </div>
+            <div class="hero-logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            </div>
+        </section>
+
+        <div class="section-label">Módulos do sistema</div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card" onclick="window.location.href='{{ url_for('dashboard_page') }}'">
+                <div class="icon">📊</div>
+                <h3>Dashboard</h3>
+                <p>Indicadores gerais do sistema em tempo real.</p>
+                <span class="arrow">→</span>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='{{ url_for('doacoes_page') }}'">
+                <div class="icon vermelho">📦</div>
+                <h3>Doações Recebidas</h3>
+                <p>Registrar doações, itens e triagem de qualidade.</p>
+                <span class="arrow">→</span>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='{{ url_for('estoque_page') }}'">
+                <div class="icon">🗂️</div>
+                <h3>Estoque</h3>
+                <p>Saldo disponível de cada item recebido.</p>
+                <span class="arrow">→</span>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='{{ url_for('entregas_page') }}'">
+                <div class="icon vermelho">🚚</div>
+                <h3>Doações Distribuídas</h3>
+                <p>Registrar entregas realizadas às instituições.</p>
+                <span class="arrow">→</span>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='{{ url_for('doadores_page') }}'">
+                <div class="icon">❤️</div>
+                <h3>Doadores</h3>
+                <p>Cadastro de pessoas e empresas doadoras.</p>
+                <span class="arrow">→</span>
+            </div>
+
+            <div class="menu-card" onclick="window.location.href='{{ url_for('instituicoes_page') }}'">
+                <div class="icon vermelho">🏠</div>
+                <h3>Beneficiários</h3>
+                <p>Instituições cadastradas para receber doações.</p>
+                <span class="arrow">→</span>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>DoeBem — Sistema de Gestão de Doações © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='menu.js') }}"></script>
+</body>
+</html>

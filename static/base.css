@@ -1,0 +1,43 @@
+/* =========================================================
+   DoeBem - base.css
+   Variáveis de identidade visual, reset e estilos globais
+   ========================================================= */
+
+:root {
+  --azul: #1857a4;
+  --azul-escuro: #0f3d78;
+  --azul-claro: #eaf2fc;
+  --vermelho: #e63946;
+  --vermelho-escuro: #c72b37;
+  --cinza-texto: #2f3542;
+  --cinza-claro: #f4f6fa;
+  --branco: #ffffff;
+  --borda: #dfe6f0;
+  --sombra: 0 6px 18px rgba(15, 61, 120, 0.10);
+  --sombra-forte: 0 10px 30px rgba(15, 61, 120, 0.18);
+  --radius: 14px;
+  --ok: #2a9d4a;
+  --alerta: #f4a300;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--cinza-claro);
+  color: var(--cinza-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ---------- LOGO (coração + caixa) ---------- */
+.logo-svg { width: 100%; height: 100%; }
+.logo-heart { fill: var(--vermelho); }
+.logo-box { fill: var(--azul); }
+.logo-box-lid { fill: var(--azul-escuro); }
+
+.empty-state { text-align: center; padding: 40px; color: #a3adc2; font-size: 14px; }

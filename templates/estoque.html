@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Estoque</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-brand" onclick="window.location.href='{{ url_for('menu_page') }}'">
+            <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            <span class="brand-text">Doe<span class="brand-text-accent">Bem</span></span>
+        </div>
+        <nav class="topbar-nav">
+            <a href="{{ url_for('menu_page') }}">Menu</a>
+            <span class="topbar-user">Olá, {{ nome }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <div class="page-title">
+            <h1>🗂️ Saldo de <span>Estoque</span></h1>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="buscaEstoque" placeholder="Buscar por descrição ou categoria...">
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    <th>Descrição</th>
+                    <th>Estado</th>
+                    <th>Saldo disponível</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaEstoque">
+                <tr><td colspan="5" class="empty-state">Carregando...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer class="footer">
+        <p>DoeBem — Sistema de Gestão de Doações © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='estoque.js') }}"></script>
+</body>
+</html>

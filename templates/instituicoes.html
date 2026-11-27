@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Beneficiários</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-brand" onclick="window.location.href='{{ url_for('menu_page') }}'">
+            <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            <span class="brand-text">Doe<span class="brand-text-accent">Bem</span></span>
+        </div>
+        <nav class="topbar-nav">
+            <a href="{{ url_for('menu_page') }}">Menu</a>
+            <span class="topbar-user">Olá, {{ nome }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <div class="page-title">
+            <h1>🏠 Instituições <span>Beneficiárias</span></h1>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="buscaInstituicao" placeholder="Buscar por nome, responsável ou endereço...">
+            </div>
+            <button class="btn-primary" style="width:auto" onclick="abrirNovaInstituicao()">+ Nova Instituição</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Instituição</th>
+                    <th>Responsável</th>
+                    <th>Telefone</th>
+                    <th>Endereço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaInstituicoes">
+                <tr><td colspan="5" class="empty-state">Carregando...</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Modal Instituição -->
+        <div class="modal-overlay" id="modalInstituicao">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2 id="modalInstituicaoTitulo">Nova Instituição</h2>
+                    <button class="modal-close" onclick="closeModal('modalInstituicao')">✕</button>
+                </div>
+                <form id="formInstituicao">
+                    <div class="modal-body">
+                        <input type="hidden" id="instituicaoId">
+                        <div class="form-group">
+                            <label>Nome da instituição</label>
+                            <input type="text" id="instituicaoNome" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Responsável</label>
+                                <input type="text" id="instituicaoResponsavel">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefone</label>
+                                <input type="text" id="instituicaoTelefone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" id="instituicaoEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Endereço</label>
+                            <input type="text" id="instituicaoEndereco">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal('modalInstituicao')">Cancelar</button>
+                        <button type="submit" class="btn-primary" style="width:auto">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>DoeBem — Sistema de Gestão de Doações © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='instituicoes.js') }}"></script>
+</body>
+</html>

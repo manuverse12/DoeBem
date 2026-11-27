@@ -1,0 +1,96 @@
+/* =========================================================
+   DoeBem - login.css
+   Estilos exclusivos da tela de login
+   ========================================================= */
+
+.login-page {
+  background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul) 55%, var(--vermelho) 150%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--branco);
+  border-radius: 20px;
+  box-shadow: var(--sombra-forte);
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  min-height: 480px;
+}
+
+.login-side {
+  flex: 1;
+  background: linear-gradient(160deg, var(--azul) 0%, var(--azul-escuro) 100%);
+  color: var(--branco);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-side .logo-big {
+  position: relative;
+  z-index: 1;
+  width: 170px; height: 170px;
+  border-radius: 50%;
+  background: var(--branco);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  animation: flutuar 4s ease-in-out infinite;
+}
+.login-side .logo-big img { width: 76%; height: auto; }
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.login-side h1 { font-size: 30px; margin: 0; font-weight: 800; }
+.login-side h1 span { color: #ffb3b8; }
+.login-side p { text-align: center; opacity: 0.9; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+
+.login-side::before {
+  content: "";
+  position: absolute;
+  width: 260px; height: 260px;
+  background: var(--vermelho);
+  opacity: 0.18;
+  border-radius: 50%;
+  bottom: -100px; right: -80px;
+}
+
+.login-form-side {
+  flex: 1;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-form-side h2 { margin: 0 0 6px; color: var(--azul-escuro); font-size: 24px; }
+.login-form-side .subtitle { color: #8896aa; margin-bottom: 28px; font-size: 14px; }
+
+.login-error {
+  background: #fdecec;
+  color: var(--vermelho-escuro);
+  border: 1px solid #f5b7ba;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.login-hint {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #99a5b8;
+  text-align: center;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Dashboard</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-brand" onclick="window.location.href='{{ url_for('menu_page') }}'">
+            <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            <span class="brand-text">Doe<span class="brand-text-accent">Bem</span></span>
+        </div>
+        <nav class="topbar-nav">
+            <a href="{{ url_for('menu_page') }}">Menu</a>
+            <span class="topbar-user">Olá, {{ nome }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <div class="page-title">
+            <h1>📊 Dashboard <span>DoeBem</span></h1>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card">
+                <div class="kpi-label">Doadores cadastrados</div>
+                <div class="kpi-value" id="kpiDoadores">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Beneficiários cadastrados</div>
+                <div class="kpi-value" id="kpiBeneficiarios">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Doações recebidas</div>
+                <div class="kpi-value" id="kpiDoacoesRecebidas">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Doações distribuídas</div>
+                <div class="kpi-value" id="kpiDoacoesDistribuidas">-</div>
+            </div>
+            <div class="kpi-card ok">
+                <div class="kpi-label">Itens disponíveis em estoque</div>
+                <div class="kpi-value" id="kpiItensDisponiveis">-</div>
+            </div>
+            <div class="kpi-card alerta">
+                <div class="kpi-label">Itens com estoque baixo</div>
+                <div class="kpi-value vermelho" id="kpiEstoqueBaixo">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Doações no mês atual</div>
+                <div class="kpi-value" id="kpiDoacoesMes">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Pessoas beneficiadas (total)</div>
+                <div class="kpi-value" id="kpiBeneficiados">-</div>
+            </div>
+        </div>
+
+        <div class="dash-columns">
+            <div class="panel">
+                <h3>📦 Itens disponíveis por categoria</h3>
+                <div id="categoriaChart"></div>
+            </div>
+
+            <div class="panel">
+                <h3>⚠️ Itens com estoque crítico</h3>
+                <ul class="list-simple" id="listaCriticos">
+                    <li>Carregando...</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+            <h3>🕓 Últimas doações recebidas</h3>
+            <ul class="list-simple" id="listaUltimasDoacoes">
+                <li>Carregando...</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>DoeBem — Sistema de Gestão de Doações © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

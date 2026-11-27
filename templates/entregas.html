@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Doações Distribuídas</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-brand" onclick="window.location.href='{{ url_for('menu_page') }}'">
+            <img class="brand-logo" src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            <span class="brand-text">Doe<span class="brand-text-accent">Bem</span></span>
+        </div>
+        <nav class="topbar-nav">
+            <a href="{{ url_for('menu_page') }}">Menu</a>
+            <span class="topbar-user">Olá, {{ nome }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Sair</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <div class="page-title">
+            <h1>🚚 Doações <span>Distribuídas</span></h1>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="buscaEntrega" placeholder="Buscar por instituição...">
+            </div>
+            <button class="btn-primary" style="width:auto" onclick="abrirNovaEntrega()">+ Registrar Entrega</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Instituição</th>
+                    <th>Data</th>
+                    <th>Beneficiados</th>
+                    <th>Itens</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaEntregas">
+                <tr><td colspan="6" class="empty-state">Carregando...</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Modal Entrega -->
+        <div class="modal-overlay" id="modalEntrega">
+            <div class="modal-box wide">
+                <div class="modal-header">
+                    <h2>Registrar Distribuição</h2>
+                    <button class="modal-close" onclick="closeModal('modalEntrega')">✕</button>
+                </div>
+                <form id="formEntrega">
+                    <div class="modal-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Instituição beneficiária</label>
+                                <select id="entregaInstituicao" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Data da entrega</label>
+                                <input type="date" id="entregaData" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pessoas beneficiadas</label>
+                                <input type="number" id="entregaBeneficiados" min="1" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Observação</label>
+                                <input type="text" id="entregaObservacao" placeholder="Ex: Kit de inverno">
+                            </div>
+                        </div>
+
+                        <hr style="border:none;border-top:1px solid var(--borda); margin:18px 0;">
+                        <label style="font-weight:700; color:var(--azul-escuro); font-size:13px;">Itens a distribuir (saldo disponível em estoque)</label>
+                        <div id="listaItensEntrega" style="margin-top:10px;"></div>
+                        <button type="button" class="btn-add-line" onclick="adicionarLinhaEntrega()">+ Adicionar item</button>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal('modalEntrega')">Cancelar</button>
+                        <button type="submit" class="btn-primary" style="width:auto">Registrar Entrega</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Detalhes -->
+        <div class="modal-overlay" id="modalDetalhesEntrega">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2>Detalhes da Entrega</h2>
+                    <button class="modal-close" onclick="closeModal('modalDetalhesEntrega')">✕</button>
+                </div>
+                <div class="modal-body" id="detalhesEntregaBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modalDetalhesEntrega')">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>DoeBem — Sistema de Gestão de Doações © 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='entregas.js') }}"></script>
+</body>
+</html>

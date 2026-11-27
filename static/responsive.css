@@ -1,0 +1,61 @@
+/* =========================================================
+   DoeBem - responsive.css
+   Ajustes de layout para telas menores
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .dash-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .topbar-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .content { padding: 20px; }
+
+  .login-card { flex-direction: column; min-height: auto; }
+  .login-side { padding: 30px 20px; }
+  .login-form-side { padding: 30px 24px; }
+
+  .item-line {
+    grid-template-columns: 1fr;
+  }
+  .item-line.entrega-line {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .search-box input { width: 100%; }
+
+  table { font-size: 12.5px; }
+  th, td { padding: 9px 10px; }
+}
+
+@media (max-width: 480px) {
+  .kpi-value { font-size: 26px; }
+  .page-title h1 { font-size: 21px; }
+  .menu-hero h1 { font-size: 23px; }
+}
+
+@media (max-width: 768px) {
+  .brand-logo { height: 38px; }
+  .menu-hero { flex-direction: column-reverse; text-align: center; padding: 30px 22px; }
+  .hero-text h1 { font-size: 27px; }
+  .hero-stats { justify-content: center; }
+  .hero-logo { width: 140px; height: 140px; }
+}

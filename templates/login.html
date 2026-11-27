@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeBem - Login</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='responsive.css') }}">
+</head>
+<body class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-side">
+            <div class="logo-big">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="DoeBem">
+            </div>
+            <h1>Doe<span>Bem</span></h1>
+            <p>Arrecadação e distribuição de roupas, brinquedos e materiais escolares para quem precisa.</p>
+        </div>
+
+        <div class="login-form-side">
+            <h2>Bem-vindo(a) de volta</h2>
+            <p class="subtitle">Entre com sua conta para acessar o sistema.</p>
+
+            <div class="login-error" id="loginError"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seuemail@doebem.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+
+            <p class="login-hint">Acesso de demonstração: admin@doerenove.com / 123456</p>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+</html>
